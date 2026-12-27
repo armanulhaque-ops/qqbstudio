@@ -1,0 +1,603 @@
+FN Clarivate Analytics Web of Science
+VR 1.0
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 0 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 0 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2018
+TC 0
+DI 10.2000/w0
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 1 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 1 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2019
+TC 2
+DI 10.2000/w1
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 2 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 2 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2020
+TC 4
+DI 10.2000/w2
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 3 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 3 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2021
+TC 6
+DI 10.2000/w3
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 4 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 4 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2022
+TC 8
+DI 10.2000/w4
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 5 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 5 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2023
+TC 10
+DI 10.2000/w5
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 6 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 6 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2024
+TC 12
+DI 10.2000/w6
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 7 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 7 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2025
+TC 14
+DI 10.2000/w7
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 8 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 8 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2018
+TC 16
+DI 10.2000/w8
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 9 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 9 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2019
+TC 18
+DI 10.2000/w9
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 10 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 10 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2020
+TC 20
+DI 10.2000/w10
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 11 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 11 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2021
+TC 22
+DI 10.2000/w11
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 12 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 12 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2022
+TC 24
+DI 10.2000/w12
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 13 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 13 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2023
+TC 26
+DI 10.2000/w13
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 14 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 14 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2024
+TC 28
+DI 10.2000/w14
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 15 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 15 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2025
+TC 30
+DI 10.2000/w15
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 16 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 16 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2018
+TC 32
+DI 10.2000/w16
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 17 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 17 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2019
+TC 34
+DI 10.2000/w17
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 18 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 18 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2020
+TC 36
+DI 10.2000/w18
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 19 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 19 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2021
+TC 38
+DI 10.2000/w19
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 20 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 20 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2022
+TC 40
+DI 10.2000/w20
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 21 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 21 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2023
+TC 42
+DI 10.2000/w21
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 22 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 22 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2024
+TC 44
+DI 10.2000/w22
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 23 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 23 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2025
+TC 46
+DI 10.2000/w23
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 24 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 24 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2018
+TC 48
+DI 10.2000/w24
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 25 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 25 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2019
+TC 50
+DI 10.2000/w25
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 26 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 26 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2020
+TC 52
+DI 10.2000/w26
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 27 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 27 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2021
+TC 54
+DI 10.2000/w27
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 28 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 28 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2022
+TC 56
+DI 10.2000/w28
+DT Article
+ER
+
+PT J
+AU Hossain, M
+   Karim, R
+TI Wos record 29 about digital libraries
+   in Bangladesh
+SO JOURNAL OF DOCUMENTATION
+DE digital libraries; information literacy; covid-19
+ID LIBRARIES
+AB Abstract text 29 on digital libraries.
+C1 [Hossain, M; Karim, R] Univ Rajshahi, Dept Informat Sci & Lib Management, Rajshahi 6205, Bangladesh.
+   [Karim, R] Univ Malaya, Kuala Lumpur, Malaysia.
+CR Hossain M, 2015, J DOC, V71, P1, DOI 10.1108/JD-01-2014-0001
+   Rahman A, 2018, LIBR HI TECH, V36, P12
+   Smith J, 2010, INFORM RES, V15, P3
+PY 2023
+TC 58
+DI 10.2000/w29
+DT Article
+ER
+
+EF

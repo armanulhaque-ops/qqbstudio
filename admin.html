@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>QQB Studio — Developer dashboard</title>
+<script src="config.js"></script>
+<style>
+.viz-root{color-scheme:light;--surface-0:#f6f7f9;--surface-1:#ffffff;--line:#e3e5e8;--text-primary:#191919;--text-secondary:#666666;--series-1:#257de0;--good:#008a17;--bad:#c62828;--acc:#7048e8}
+@media (prefers-color-scheme:dark){.viz-root{color-scheme:dark;--surface-0:#111214;--surface-1:#191919;--line:#2c2e33;--text-primary:#efefef;--text-secondary:#9c9c9c;--series-1:#338ced;--good:#0aac23;--bad:#ef6b6b;--acc:#9887ef}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:var(--surface-0);color:var(--text-primary)}
+header{background:var(--surface-1);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-size:18px;background:linear-gradient(90deg,#2b8a3e,#1c7ed6,#7048e8);-webkit-background-clip:text;background-clip:text;color:transparent}
+header .tag{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--text-secondary)}
+header .sp{flex:1}
+main{max-width:1180px;margin:0 auto;padding:20px}
+.card{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 10px}
+.mute{color:var(--text-secondary);font-size:13px}
+label{display:block;font-size:13px;color:var(--text-secondary);margin:8px 0 4px}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);color:var(--text-primary);font:inherit}
+button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface-1);color:var(--text-primary);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.err{color:var(--bad);font-size:14px;min-height:1.2em;margin-top:8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .v{font-size:28px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi .l{font-size:13px;color:var(--text-secondary)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px}
+.grid2 .card{margin:0}
+.bars{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:6px 10px;align-items:center;font-size:13px}
+.bars .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars .track{height:14px;position:relative}
+.bars .bar{position:absolute;left:0;top:0;bottom:0;background:var(--series-1);border-radius:0 4px 4px 0;min-width:2px}
+.bars .num{font-variant-numeric:tabular-nums;color:var(--text-primary)}
+.bars .hit{display:contents}
+.bars .hit:hover .bar{filter:brightness(1.15)}
+#trend{position:relative}
+#trend svg{width:100%;height:auto;display:block}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;white-space:nowrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;padding:6px 12px}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.tablewrap{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:var(--surface-1);cursor:pointer;user-select:none}
+td.n{font-variant-numeric:tabular-nums}
+.demo{background:#fff4e6;color:#8a4b00;border:1px solid #ffd8a8;padding:8px 12px;border-radius:8px;font-size:13px;margin-bottom:16px}
+@media (max-width:480px){.grid2{grid-template-columns:1fr}main{padding:12px}}
+@media (prefers-color-scheme:dark){.demo{background:#3a2a12;color:#ffd8a8;border-color:#6b4a1a}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body class="viz-root">
+<header><b>QQB Studio</b><span class="tag">Developer dashboard · ডেভেলপার ড্যাশবোর্ড</span><span class="sp"></span><span class="mute" id="who"></span><button id="refresh" hidden>Refresh</button><button id="logout" hidden>Sign out</button></header>
+<main>
+
+<section class="card" id="login">
+  <h2>Sign in · প্রবেশ</h2>
+  <p class="mute">This page is for the developers only. It reads the registration sheet through your Google Apps Script, and only with your secret admin key. The key is kept only in this browser tab and is forgotten when the tab closes.<br>এই পেজ শুধু ডেভেলপারদের জন্য। আপনার গোপন অ্যাডমিন কী দিয়েই কেবল রেজিস্ট্রেশন শিট পড়া যায়। কী শুধু এই ট্যাবে থাকে, ট্যাব বন্ধ করলে মুছে যায়।</p>
+  <label for="ep">Apps Script Web app URL</label>
+  <input id="ep" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+  <label for="key">Admin key (the secret you set in setAdminKey)</label>
+  <input id="key" type="password" autocomplete="off">
+  <div class="row" style="margin-top:12px"><button class="pri" id="go">Open dashboard</button><button id="demoBtn">Try with sample data</button></div>
+  <div class="err" id="err" role="alert"></div>
+</section>
+
+<div id="dash" hidden>
+  <div class="demo" id="demoNote" hidden>Sample data — these are invented registrations to show how the dashboard looks. Sign in with your key to see real users. · এগুলো নমুনা ডেটা, আসল ব্যবহারকারী নয়।</div>
+  <div class="kpis" id="kpis"></div>
+  <section class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Registrations over time · সময় অনুযায়ী রেজিস্ট্রেশন</h2>
+      <div class="seg" role="group" aria-label="Trend view"><button data-tv="cum" aria-pressed="true">Total</button><button data-tv="month" aria-pressed="false">Per month</button></div></div>
+    <div id="trend"></div>
+  </section>
+  <div class="grid2">
+    <section class="card"><h2>Countries · দেশ</h2><div id="cCountry"></div></section>
+    <section class="card"><h2>Institutions · প্রতিষ্ঠান</h2><div id="cInst"></div></section>
+    <section class="card"><h2>Role · পরিচয়</h2><div id="cRole"></div></section>
+    <section class="card"><h2>Main interest · আগ্রহের অংশ</h2><div id="cMod"></div></section>
+  </div>
+  <section class="card" style="margin-top:16px">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">All registrations · সব রেজিস্ট্রেশন <span class="mute" id="rowCount"></span></h2>
+      <div class="row"><input id="q" placeholder="Search name, email, institution, country…" style="width:280px"><button id="csvBtn">Download CSV</button><button id="mailBtn">Copy e-mails</button></div></div>
+    <div class="tablewrap"><table id="tbl"></table></div>
+    <p class="mute" style="margin-top:8px">Use e-mails only for QQB Studio news, as the privacy note on the website promises. Delete a person's row in the Google Sheet if they ask.</p>
+  </section>
+</div>
+</main>
+<div class="tip" id="tip"></div>
+
+<script>
+(function(){
+const C=window.QC_CONFIG||{};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MOD={qual:'Qualitative',quant:'Quantitative',bib:'Bibliometric'};
+const ROLE={};
+let rows=[],demo=false,tv='cum',sortK='received',sortD=-1;
+
+$('#ep').value=sessionStorage.getItem('qqb_ep')||C.REG_ENDPOINT||'';
+if(sessionStorage.getItem('qqb_key')&&$('#ep').value){$('#key').value=sessionStorage.getItem('qqb_key');load();}
+
+function jsonp(url){return new Promise((res,rej)=>{const cb='qqbcb'+Date.now().toString(36);const s=document.createElement('script');
+  const t=setTimeout(()=>{cleanup();rej(new Error('timeout'))},20000);
+  function cleanup(){clearTimeout(t);delete window[cb];s.remove()}
+  window[cb]=d=>{cleanup();res(d)};s.onerror=()=>{cleanup();rej(new Error('network'))};
+  s.src=url+(url.includes('?')?'&':'?')+'callback='+cb;document.head.appendChild(s)})}
+
+async function load(){
+  const ep=$('#ep').value.trim(),key=$('#key').value;$('#err').textContent='';
+  if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(ep)){$('#err').textContent='Enter the Web app URL from Apps Script (it starts with https://script.google.com/).';return}
+  if(!key){$('#err').textContent='Enter the admin key.';return}
+  $('#go').disabled=true;$('#go').textContent='Loading…';
+  try{const d=await jsonp(ep+'?key='+encodeURIComponent(key));
+    if(!d||!d.ok){$('#err').textContent=d&&d.error==='unauthorised'?'The key is not correct, or setAdminKey has not been run and redeployed yet.':'The script did not return data.';return}
+    sessionStorage.setItem('qqb_ep',ep);sessionStorage.setItem('qqb_key',key);
+    rows=d.rows.map(r=>Object.fromEntries(d.fields.map((f,i)=>[f,r[i]])));demo=false;show();
+  }catch(e){$('#err').textContent='Could not reach the script. Check the URL, and that the deployment gives access to "Anyone".'}
+  finally{$('#go').disabled=false;$('#go').textContent='Open dashboard'}}
+
+function sample(){const C=['Bangladesh','Bangladesh','Bangladesh','India','India','Nepal','Malaysia','Nigeria','Pakistan','Türkiye','Indonesia','Sri Lanka'],
+  I=['University of Rajshahi','University of Dhaka','RUET','Jahangirnagar University','University of Calcutta','Universiti Malaya','Tribhuvan University','Rajshahi College','BAU Mymensingh','Kastamonu University'],
+  R=['Undergraduate student','Postgraduate student','Postgraduate student','PhD researcher','Teacher or researcher','Teacher or researcher','Librarian','Other'],M=['qual','quant','quant','bib','qual','bib'],out=[];let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const end=Date.now();for(let i=0;i<240;i++){const d=new Date(end-(1-Math.pow(rnd(),0.7))*300*864e5);out.push({received:d.toISOString(),name:'Sample user '+(i+1),email:'user'+(i+1)+'@example.org',institution:I[Math.floor(rnd()*I.length)],country:C[Math.floor(rnd()*C.length)],role:R[Math.floor(rnd()*R.length)],module:M[Math.floor(rnd()*M.length)],lang:rnd()<.55?'bn':'en',page:'index'})}return out}
+
+function count(key,map){const m={};rows.forEach(r=>{let v=(r[key]||'').trim();if(!v)v='(not given)';v=map&&map[v]?map[v]:v;m[v]=(m[v]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function bars(el,list,top){const l=list.slice(0,top||10),rest=list.slice(top||10).reduce((s,x)=>s+x[1],0);if(rest)l.push(['Other',rest]);
+  const mx=Math.max(1,...l.map(x=>x[1])),tot=rows.length||1;
+  $(el).innerHTML=l.length?`<div class="bars">${l.map(([k,v])=>`<div class="hit" title="${esc(k)}: ${v} (${Math.round(v/tot*100)}%)"><div class="lab">${esc(k)}</div><div class="track"><div class="bar" style="width:${v/mx*100}%"></div></div><div class="num">${v.toLocaleString()}</div></div>`).join('')}</div>`:'<p class="mute">No data yet.</p>'}
+
+function kpis(){const now=Date.now(),d=r=>new Date(r.received).getTime();
+  const k=[['Registered users',rows.length],['Last 7 days',rows.filter(r=>now-d(r)>=0&&now-d(r)<7*864e5).length],['Last 30 days',rows.filter(r=>now-d(r)>=0&&now-d(r)<30*864e5).length],
+    ['Countries',new Set(rows.map(r=>(r.country||'').trim().toLowerCase()).filter(Boolean)).size],['Institutions',new Set(rows.map(r=>(r.institution||'').trim().toLowerCase()).filter(Boolean)).size]];
+  $('#kpis').innerHTML=k.map(([l,v])=>`<div class="kpi"><div class="v">${v.toLocaleString()}</div><div class="l">${l}</div></div>`).join('')}
+
+function trend(){const el=$('#trend');const ds=rows.map(r=>new Date(r.received)).filter(d=>!isNaN(d)).sort((a,b)=>a-b);
+  if(!ds.length){el.innerHTML='<p class="mute">No data yet.</p>';return}
+  const mk=d=>d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0');const months=[];let y=ds[0].getUTCFullYear(),m=ds[0].getUTCMonth();const last=ds[ds.length-1];
+  while(y<last.getUTCFullYear()||(y===last.getUTCFullYear()&&m<=last.getUTCMonth())){months.push(y+'-'+String(m+1).padStart(2,'0'));m++;if(m>11){m=0;y++}}
+  const per=Object.fromEntries(months.map(x=>[x,0]));ds.forEach(d=>per[mk(d)]++);let c=0;const cum=months.map(x=>c+=per[x]);const vals=tv==='cum'?cum:months.map(x=>per[x]);
+  const W=900,H=260,L=44,R=28,T=14,B=30,mx=Math.max(1,...vals),step=Math.pow(10,Math.floor(Math.log10(mx))),nice=Math.ceil(mx/step)*step,iw=W-L-R,ih=H-T-B;
+  const X=i=>L+(months.length===1?iw/2:i*iw/(months.length-1)),Yv=v=>T+ih-v/nice*ih,bw=Math.max(4,Math.min(40,iw/months.length-2));
+  const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],lab=s=>MN[+s.slice(5)-1]+(s.slice(5)==='01'||months.length<=12?' '+s.slice(2,4):'');
+  const every=Math.ceil(months.length/10);let g='';for(let i=0;i<=4;i++){const v=nice*i/4,yy=Yv(v);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${L-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="var(--text-secondary)">${Math.round(v)}</text>`}
+  const xl=months.map((s,i)=>i%every?'':`<text x="${tv==='cum'?X(i):L+(i+.5)*iw/months.length}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--text-secondary)">${lab(s)}</text>`).join('');
+  let marks;if(tv==='cum'){marks=`<path d="${vals.map((v,i)=>(i?'L':'M')+X(i)+' '+Yv(v)).join('')}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/><circle id="dot" r="5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2" style="display:none"/><line id="cross" y1="${T}" y2="${T+ih}" stroke="var(--text-secondary)" stroke-dasharray="3 3" style="display:none"/>`}
+  else marks=vals.map((v,i)=>{const x=L+(i+.5)*iw/months.length-bw/2,yy=Yv(v),h=T+ih-yy;return `<path d="M${x} ${T+ih}V${yy+Math.min(4,h)}q0 -4 4 -4h${bw-8}q4 0 4 4V${T+ih}z" fill="var(--series-1)"/>`}).join('');
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${tv==='cum'?'Total registered users by month':'New registrations per month'}">${g}${marks}${xl}<rect id="hit" x="${L}" y="${T}" width="${iw}" height="${ih}" fill="transparent"/></svg>`;
+  const svg=el.querySelector('svg'),tip=$('#tip');
+  svg.querySelector('#hit').addEventListener('mousemove',ev=>{const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());
+    const i=tv==='cum'?Math.round((q.x-L)/(months.length===1?1:iw/(months.length-1))):Math.floor((q.x-L)/(iw/months.length));const j=Math.max(0,Math.min(months.length-1,i));
+    if(tv==='cum'){const dot=svg.querySelector('#dot'),cr=svg.querySelector('#cross');dot.style.display=cr.style.display='';dot.setAttribute('cx',X(j));dot.setAttribute('cy',Yv(vals[j]));cr.setAttribute('x1',X(j));cr.setAttribute('x2',X(j))}
+    tip.innerHTML=`<b>${MN[+months[j].slice(5)-1]} ${months[j].slice(0,4)}</b><br>Total: ${cum[j].toLocaleString()} · New: ${per[months[j]].toLocaleString()}`;tip.style.display='block';
+    tip.style.left=Math.min(ev.pageX+14,innerWidth-190)+'px';tip.style.top=(ev.pageY-46)+'px'});
+  svg.querySelector('#hit').addEventListener('mouseleave',()=>{tip.style.display='none';const dot=svg.querySelector('#dot'),cr=svg.querySelector('#cross');if(dot){dot.style.display=cr.style.display='none'}})}
+
+const COLS=[['received','Date'],['name','Name'],['email','E-mail'],['institution','Institution'],['country','Country'],['role','Role'],['module','Interest'],['lang','Lang']];
+function filtered(){const q=$('#q').value.trim().toLowerCase();let l=q?rows.filter(r=>COLS.some(([k])=>String(r[k]||'').toLowerCase().includes(q))):rows.slice();
+  l.sort((a,b)=>String(a[sortK]||'').localeCompare(String(b[sortK]||''))*sortD);return l}
+function table(){const l=filtered();$('#rowCount').textContent='('+l.length.toLocaleString()+')';
+  $('#tbl').innerHTML=`<thead><tr>${COLS.map(([k,h])=>`<th data-k="${k}" aria-sort="${sortK===k?(sortD>0?'ascending':'descending'):'none'}">${h}${sortK===k?(sortD>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${l.slice(0,2000).map(r=>`<tr>${COLS.map(([k])=>`<td${k==='received'?' class="n"':''}>${esc(k==='received'?String(r[k]).slice(0,10):k==='module'?(MOD[r[k]]||r[k]):k==='role'?(ROLE[r[k]]||r[k]):r[k])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('#tbl').querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=k==='received'?-1:1}table()})}
+
+function show(){$('#login').hidden=true;$('#dash').hidden=false;$('#demoNote').hidden=!demo;$('#refresh').hidden=demo;$('#logout').hidden=false;$('#logout').textContent=demo?'Back':'Sign out';
+  $('#who').textContent=demo?'':'Updated '+new Date().toLocaleString();kpis();trend();bars('#cCountry',count('country'),10);bars('#cInst',count('institution'),10);bars('#cRole',count('role',ROLE));bars('#cMod',count('module',MOD));table()}
+
+$('#go').onclick=load;$('#key').addEventListener('keydown',e=>{if(e.key==='Enter')load()});
+$('#demoBtn').onclick=()=>{rows=sample();demo=true;show()};
+$('#refresh').onclick=load;
+$('#logout').onclick=()=>{sessionStorage.removeItem('qqb_key');$('#key').value='';rows=[];$('#dash').hidden=true;$('#login').hidden=false;$('#refresh').hidden=$('#logout').hidden=true;$('#who').textContent=''};
+document.querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{tv=b.dataset.tv;document.querySelectorAll('[data-tv]').forEach(x=>x.setAttribute('aria-pressed',x===b));trend()});
+$('#q').addEventListener('input',table);
+$('#csvBtn').onclick=()=>{const l=filtered(),c=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const txt='\ufeff'+[COLS.map(x=>x[1]).join(','),...l.map(r=>COLS.map(([k])=>c(r[k])).join(','))].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download='qqbstudio_registrations.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('#mailBtn').onclick=async()=>{const m=[...new Set(filtered().map(r=>(r.email||'').trim()).filter(Boolean))].join(', ');try{await navigator.clipboard.writeText(m);$('#mailBtn').textContent='Copied '+m.split(', ').length}catch(e){prompt('Copy these e-mails:',m)}setTimeout(()=>$('#mailBtn').textContent='Copy e-mails',2500)};
+})();
+</script>
+</body>
+</html>
