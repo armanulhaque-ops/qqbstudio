@@ -1,9 +1,9 @@
 # QQB Studio
 
-**Free, easy qualitative data analysis in your browser — in English and Bangla.**
-**ব্রাউজারেই ফ্রি ও সহজ কোয়ালিটেটিভ ডেটা বিশ্লেষণ — বাংলা ও ইংরেজিতে।**
+**Qualitative, Quantitative and Bibliometric Research Software — free, in your browser, in English and Bangla.**
+**কোয়ালিটেটিভ, কোয়ান্টিটেটিভ ও বিবলিওমেট্রিক গবেষণা সফটওয়্যার — ফ্রি, ব্রাউজারেই, বাংলা ও ইংরেজিতে।**
 
-**Open the app / অ্যাপ খুলুন:** https://YOUR-USERNAME.github.io/qqbstudio/
+**Open the app / অ্যাপ খুলুন:** https://armanulhaque-ops.github.io/qqbstudio/
 
 ---
 
@@ -114,7 +114,7 @@ QQB Studio একটি ফ্রি গবেষণা টুল, যেখা�
 
 ## How to cite / সাইটেশন
 
-Haque, M. A., Pervez, A. K. M. K., & Rahman, M. S. (2026). *QQB Studio: Qualitative, quantitative and bibliometric research software* (Version 1.0.0) [Computer software]. https://github.com/YOUR-USERNAME/qqbstudio
+Haque, M. A., Pervez, A. K. M. K., & Rahman, M. S. (2026). *QQB Studio: Qualitative, quantitative and bibliometric research software* (Version 1.0.0) [Computer software]. https://github.com/armanulhaque-ops/qqbstudio
 
 ## Development & AI assistance / নির্মাণ ও AI-র সহায়তা
 
