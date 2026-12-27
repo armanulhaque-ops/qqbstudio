@@ -147,7 +147,7 @@ MIT License — free to use, share and modify, with credit to the developers. Se
 | `index.html` | Website: features, registration, download, citation, privacy, FAQ / ওয়েবসাইট |
 | `app/index.html` | The QQB Studio app, online version (asks visitors to register first) / অনলাইন অ্যাপ |
 | `QQBStudio.html` | The same app as one file for offline use / অফলাইন অ্যাপ |
-| `admin.html` | Developer dashboard: users, growth, countries, full list (needs the secret admin key; see DEVELOPER_GUIDE.md in the source package) / ডেভেলপার ড্যাশবোর্ড |
+| `admin.html` | Developer dashboard: users, growth, countries, full list (developers sign in with their e-mail and the dashboard password) / ডেভেলপার ড্যাশবোর্ড |
 | `config.js` | Settings: registration URL, contact email, GitHub link, DOI, version / সেটিংস |
 | `registration.gs` | Google Apps Script that saves registrations in your Google Sheet and serves them to the dashboard / রেজিস্ট্রেশন শিট ও ড্যাশবোর্ডের কোড |
 | `assets/` | Screenshots / স্ক্রিনশট |

@@ -152,7 +152,7 @@ input:focus,select:focus{border-color:var(--s);outline:none;box-shadow:0 0 0 3px
 </div></section>
 
 <style>
-.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:20px}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-bottom:20px}
 .dl>div{border:1px solid var(--line);border-radius:14px;padding:22px}.dl p{color:var(--mute);margin:.3em 0 1em}
 @media(max-width:820px){.dl{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -162,7 +162,6 @@ input:focus,select:focus{border-color:var(--s);outline:none;box-shadow:0 0 0 3px
   <div class="dl">
     <div><h3><span lang="en">Online</span><span lang="bn">অনলাইন</span></h3><p><span lang="en">Always the newest version. Open it from any computer.</span><span lang="bn">সবসময় সর্বশেষ ভার্সন। যেকোনো কম্পিউটার থেকে খুলুন।</span></p><a class="btn pri" href="app/index.html" id="openApp"><span lang="en">Open the app</span><span lang="bn">অ্যাপ খুলুন</span></a></div>
     <div><h3><span lang="en">Offline</span><span lang="bn">অফলাইন</span></h3><p><span lang="en">One file. Save it, then double-click to open in Chrome, Edge or Firefox — no internet needed.</span><span lang="bn">একটি ফাইল। সেভ করে ডাবল-ক্লিক করলেই Chrome, Edge বা Firefox-এ খুলবে — ইন্টারনেট লাগবে না।</span></p><a class="btn" href="QQBStudio.html" download="QQBStudio.html" id="dlApp"><span lang="en">Download QQBStudio.html</span><span lang="bn">QQBStudio.html ডাউনলোড</span></a></div>
-    <div><h3><span lang="en">Source code</span><span lang="bn">সোর্স কোড</span></h3><p><span lang="en">Open source under the MIT licence, with a user guide and sample data.</span><span lang="bn">MIT লাইসেন্সে ওপেন সোর্স, সাথে ইউজার গাইড ও নমুনা ডেটা।</span></p><a class="btn" id="ghLink" href="#"><span lang="en">View on GitHub</span><span lang="bn">GitHub-এ দেখুন</span></a></div>
   </div>
 </section>
 
@@ -232,7 +231,6 @@ $('ver').textContent='v'+C.VERSION;
 const cite=`Haque, M. A., Pervez, A. K. M. K., & Rahman, M. S. (${C.YEAR}). QQB Studio: Qualitative, quantitative and bibliometric research software (Version ${C.VERSION}) [Computer software].${C.DOI?' https://doi.org/'+C.DOI:''}`;
 $('citeText').textContent=cite;
 $('copyCite').onclick=async()=>{try{await navigator.clipboard.writeText(cite);$('copyCite').textContent='✓'}catch(e){const r=document.createRange();r.selectNodeContents($('citeText'));const s=getSelection();s.removeAllRanges();s.addRange(r)}};
-if(C.GITHUB_URL)$('ghLink').href=C.GITHUB_URL;else $('ghLink').closest('div').querySelector('p').insertAdjacentHTML('beforeend',' '+B('(Link added at release.)','(রিলিজের সময় লিংক যোগ হবে।)'));
 if(C.CONTACT_EMAIL)$('contact').innerHTML=B('Contact','যোগাযোগ')+': <a href="mailto:'+esc(C.CONTACT_EMAIL)+'">'+esc(C.CONTACT_EMAIL)+'</a>';
 // registration
 const appUrl=m=>'app/index.html?start='+encodeURIComponent(m||'qual');

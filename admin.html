@@ -60,14 +60,18 @@ td.n{font-variant-numeric:tabular-nums}
 <header><b>QQB Studio</b><span class="tag">Developer dashboard · ডেভেলপার ড্যাশবোর্ড</span><span class="sp"></span><span class="mute" id="who"></span><button id="refresh" hidden>Refresh</button><button id="logout" hidden>Sign out</button></header>
 <main>
 
-<section class="card" id="login">
-  <h2>Sign in · প্রবেশ</h2>
-  <p class="mute">This page is for the developers only. It reads the registration sheet through your Google Apps Script, and only with your secret admin key. The key is kept only in this browser tab and is forgotten when the tab closes.<br>এই পেজ শুধু ডেভেলপারদের জন্য। আপনার গোপন অ্যাডমিন কী দিয়েই কেবল রেজিস্ট্রেশন শিট পড়া যায়। কী শুধু এই ট্যাবে থাকে, ট্যাব বন্ধ করলে মুছে যায়।</p>
-  <label for="ep">Apps Script Web app URL</label>
-  <input id="ep" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
-  <label for="key">Admin key (the secret you set in setAdminKey)</label>
-  <input id="key" type="password" autocomplete="off">
-  <div class="row" style="margin-top:12px"><button class="pri" id="go">Open dashboard</button><button id="demoBtn">Try with sample data</button></div>
+<section class="card" id="login" style="max-width:460px;margin:24px auto">
+  <h2>Developer sign-in · ডেভেলপার প্রবেশ</h2>
+  <p class="mute">For the QQB Studio developers only. Sign in with your registered e-mail and the dashboard password.<br>শুধু QQB Studio-র ডেভেলপারদের জন্য। নিবন্ধিত ইমেইল ও ড্যাশবোর্ড পাসওয়ার্ড দিয়ে প্রবেশ করুন।</p>
+  <form id="loginForm" autocomplete="on">
+  <label for="em">E-mail · ইমেইল</label>
+  <input id="em" type="email" autocomplete="username" required>
+  <label for="pw">Password · পাসওয়ার্ড</label>
+  <input id="pw" type="password" autocomplete="current-password" required>
+  <div id="epWrap" hidden><label for="ep">Apps Script Web app URL (not yet set in config.js)</label>
+  <input id="ep" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></div>
+  <div class="row" style="margin-top:14px"><button class="pri" id="go" type="submit">Sign in</button><button id="demoBtn" type="button">Try with sample data</button></div>
+  </form>
   <div class="err" id="err" role="alert"></div>
 </section>
 
@@ -104,26 +108,26 @@ const MOD={qual:'Qualitative',quant:'Quantitative',bib:'Bibliometric'};
 const ROLE={};
 let rows=[],demo=false,tv='cum',sortK='received',sortD=-1;
 
-$('#ep').value=sessionStorage.getItem('qqb_ep')||C.REG_ENDPOINT||'';
-if(sessionStorage.getItem('qqb_key')&&$('#ep').value){$('#key').value=sessionStorage.getItem('qqb_key');load();}
-
-function jsonp(url){return new Promise((res,rej)=>{const cb='qqbcb'+Date.now().toString(36);const s=document.createElement('script');
-  const t=setTimeout(()=>{cleanup();rej(new Error('timeout'))},20000);
-  function cleanup(){clearTimeout(t);delete window[cb];s.remove()}
-  window[cb]=d=>{cleanup();res(d)};s.onerror=()=>{cleanup();rej(new Error('network'))};
-  s.src=url+(url.includes('?')?'&':'?')+'callback='+cb;document.head.appendChild(s)})}
-
+const EP=()=>(C.REG_ENDPOINT||$('#ep').value||'').trim();
+if(!C.REG_ENDPOINT){$('#epWrap').hidden=false;$('#ep').value=sessionStorage.getItem('qqb_ep')||''}
+let token=sessionStorage.getItem('qqb_tok')||'',who='';
+async function call(body){const r=await fetch(EP(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),redirect:'follow'});return r.json()}
+const MSG={unauthorised:'E-mail or password is not correct. · ইমেইল বা পাসওয়ার্ড সঠিক নয়।',locked:'Too many wrong attempts. Try again in an hour. · অনেকবার ভুল হয়েছে, এক ঘণ্টা পরে আবার চেষ্টা করুন।',not_set_up:'Dashboard sign-in is not set up in Apps Script yet (run setupDashboardLogin once).',session_expired:'Your session has ended. Please sign in again. · সেশন শেষ, আবার প্রবেশ করুন।'};
+async function signIn(){
+  $('#err').textContent='';const ep=EP();
+  if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(ep)){$('#err').textContent='The dashboard is not connected yet: add the Apps Script Web app URL to REG_ENDPOINT in config.js.';return}
+  $('#go').disabled=true;$('#go').textContent='Signing in…';
+  try{const d=await call({action:'login',email:$('#em').value,password:$('#pw').value});
+    if(!d.ok){$('#err').textContent=MSG[d.error]||'Sign-in failed.';return}
+    token=d.token;who=d.email;sessionStorage.setItem('qqb_tok',token);sessionStorage.setItem('qqb_who',who);if(!C.REG_ENDPOINT)sessionStorage.setItem('qqb_ep',ep);$('#pw').value='';await load();
+  }catch(e){$('#err').textContent='Could not reach the Apps Script. Check that it is deployed with access for "Anyone".'}
+  finally{$('#go').disabled=false;$('#go').textContent='Sign in'}}
 async function load(){
-  const ep=$('#ep').value.trim(),key=$('#key').value;$('#err').textContent='';
-  if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(ep)){$('#err').textContent='Enter the Web app URL from Apps Script (it starts with https://script.google.com/).';return}
-  if(!key){$('#err').textContent='Enter the admin key.';return}
-  $('#go').disabled=true;$('#go').textContent='Loading…';
-  try{const d=await jsonp(ep+'?key='+encodeURIComponent(key));
-    if(!d||!d.ok){$('#err').textContent=d&&d.error==='unauthorised'?'The key is not correct, or setAdminKey has not been run and redeployed yet.':'The script did not return data.';return}
-    sessionStorage.setItem('qqb_ep',ep);sessionStorage.setItem('qqb_key',key);
-    rows=d.rows.map(r=>Object.fromEntries(d.fields.map((f,i)=>[f,r[i]])));demo=false;show();
-  }catch(e){$('#err').textContent='Could not reach the script. Check the URL, and that the deployment gives access to "Anyone".'}
-  finally{$('#go').disabled=false;$('#go').textContent='Open dashboard'}}
+  try{const d=await call({action:'data',token});
+    if(!d.ok){token='';sessionStorage.removeItem('qqb_tok');$('#dash').hidden=true;$('#login').hidden=false;$('#err').textContent=MSG[d.error]||'Could not load data.';return}
+    who=d.email;rows=d.rows.map(r=>Object.fromEntries(d.fields.map((f,i)=>[f,r[i]])));demo=false;show();
+  }catch(e){$('#err').textContent='Could not reach the Apps Script.'}}
+if(token&&EP())load();
 
 function sample(){const C=['Bangladesh','Bangladesh','Bangladesh','India','India','Nepal','Malaysia','Nigeria','Pakistan','Türkiye','Indonesia','Sri Lanka'],
   I=['University of Rajshahi','University of Dhaka','RUET','Jahangirnagar University','University of Calcutta','Universiti Malaya','Tribhuvan University','Rajshahi College','BAU Mymensingh','Kastamonu University'],
@@ -169,12 +173,12 @@ function table(){const l=filtered();$('#rowCount').textContent='('+l.length.toLo
   $('#tbl').querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=k==='received'?-1:1}table()})}
 
 function show(){$('#login').hidden=true;$('#dash').hidden=false;$('#demoNote').hidden=!demo;$('#refresh').hidden=demo;$('#logout').hidden=false;$('#logout').textContent=demo?'Back':'Sign out';
-  $('#who').textContent=demo?'':'Updated '+new Date().toLocaleString();kpis();trend();bars('#cCountry',count('country'),10);bars('#cInst',count('institution'),10);bars('#cRole',count('role',ROLE));bars('#cMod',count('module',MOD));table()}
+  $('#who').textContent=demo?'':(who||sessionStorage.getItem('qqb_who')||'')+' · updated '+new Date().toLocaleTimeString();kpis();trend();bars('#cCountry',count('country'),10);bars('#cInst',count('institution'),10);bars('#cRole',count('role',ROLE));bars('#cMod',count('module',MOD));table()}
 
-$('#go').onclick=load;$('#key').addEventListener('keydown',e=>{if(e.key==='Enter')load()});
+$('#loginForm').addEventListener('submit',e=>{e.preventDefault();signIn()});
 $('#demoBtn').onclick=()=>{rows=sample();demo=true;show()};
 $('#refresh').onclick=load;
-$('#logout').onclick=()=>{sessionStorage.removeItem('qqb_key');$('#key').value='';rows=[];$('#dash').hidden=true;$('#login').hidden=false;$('#refresh').hidden=$('#logout').hidden=true;$('#who').textContent=''};
+$('#logout').onclick=()=>{if(token&&!demo)call({action:'logout',token}).catch(()=>{});token='';sessionStorage.removeItem('qqb_tok');sessionStorage.removeItem('qqb_who');rows=[];$('#dash').hidden=true;$('#login').hidden=false;$('#refresh').hidden=$('#logout').hidden=true;$('#who').textContent=''};
 document.querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{tv=b.dataset.tv;document.querySelectorAll('[data-tv]').forEach(x=>x.setAttribute('aria-pressed',x===b));trend()});
 $('#q').addEventListener('input',table);
 $('#csvBtn').onclick=()=>{const l=filtered(),c=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const txt='\ufeff'+[COLS.map(x=>x[1]).join(','),...l.map(r=>COLS.map(([k])=>c(r[k])).join(','))].join('\r\n');
