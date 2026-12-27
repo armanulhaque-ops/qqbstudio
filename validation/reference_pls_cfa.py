@@ -1,0 +1,16 @@
+import pandas as pd, numpy as np, warnings;warnings.filterwarnings('ignore')
+from plspm.plspm import Plspm; from plspm.config import Config; from plspm.mode import Mode; from plspm.scheme import Scheme
+df=pd.read_csv('dataset_A.csv')
+lvs=['PE','EE','BI'];pm=pd.DataFrame([[0,0,0],[0,0,0],[1,1,0]],index=lvs,columns=lvs)
+cfg=Config(pm,scaled=True)
+for lv in lvs: cfg.add_lv_with_columns_named(lv,Mode.A,df,lv)
+r=Plspm(df,cfg,Scheme.PATH)
+print(r.outer_model()[['loading']].round(4).T.to_string())
+print(r.unidimensionality()[['cronbach_alpha','dillon_goldstein_rho']].round(4).to_string())
+print(r.path_coefficients().round(4).to_string())
+print(r.inner_summary()[['r_squared','ave']].round(4).to_string())
+import semopy
+m=semopy.Model("PE =~ PE1+PE2+PE3+PE4\nEE =~ EE1+EE2+EE3\nBI =~ BI1+BI2+BI3+BI4\n")
+m.fit(df,obj='MLW')
+st=semopy.calc_stats(m).T;print(st.loc[['chi2','DoF','CFI','TLI','RMSEA']].round(4).to_string())
+ins=m.inspect(std_est=True);print(ins[ins.op=='~'][['lval','rval','Est. Std']].round(3).to_string() if False else ins[(ins.op=='~')][['lval','rval','Est. Std']].round(3).T.to_string())
